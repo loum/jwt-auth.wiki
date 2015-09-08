@@ -12,4 +12,11 @@ The base64 encoded string features cryptographic signature with the default [HS2
 # Verify the Token
 Any base64 decoding tool can be used to convert the header and payload (first two sections of the 3-part dot "." delimited token) to plain text.  However, the signature is required to verify the integrity of the data (confirm that no one has tampered with the token).
 
-[jwt.io](jwt.io) is a handy online JWT decoder tool that can be used to verify the JWT.  Simply cut and paste the generated JWT into the *Encoded* text field.  Under the *Decoded* section, note that the *HEADER* and *PAYLOAD* fields present in plain text.  To verify the signature, ensure that the Algorithm is set to HS256 and enter the `settings.SECRET_KEY` value into the *VERIFY SIGNATURE* text field.  This should trigger a *Signature Verified* message.
+## Online Tool JWT Verification
+[jwt.io](jwt.io) is a handy online JWT decoder tool that can be used to verify the JWT.  Simply cut and paste the generated JWT into the *Encoded* text field.  Under the *Decoded* section, note that the **HEADER** and **PAYLOAD** fields present in plain text.  To verify the signature, ensure that the Algorithm is set to HS256 and enter the `settings.SECRET_KEY` value into the **VERIFY SIGNATURE** text field.  This should trigger a **Signature Verified** message.
+
+## JWT-Auth API
+The ``jwt-auth`` application provides an API that accepts a JWT via a POST request:
+
+
+
