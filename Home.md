@@ -11,4 +11,5 @@ Build the virtual environment and download project dependencies:
 
 Run the tests to make sure all is OK:
 
+    $ source venv/bin/activate
     (venv) $ make test
