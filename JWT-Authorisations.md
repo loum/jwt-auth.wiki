@@ -31,7 +31,13 @@ Apply the migrations for first time use and create the Django admin user (make n
     $ python manage.py migrate 
     $ python manage.py createsuperuser
 
+This will allow you start the test server:
 
+    $ python manage.py runserver 0.0.0.0000
+
+... and navigate to the Django Admin page login:
+
+    http://<your_server_ip>:8000/admin/
 
 
 
