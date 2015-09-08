@@ -4,7 +4,11 @@ Get the code:
 
     $ git clone https://github.com/loum/jwt-auth.git
 
-Build the virtual environment:
+Build the virtual environment and download project dependencies:
 
-    $ cd jwt-auth`
-    $ make env
+    $ cd jwt-auth
+    $ make init
+
+Run the tests to make sure all is OK:
+
+    $ make test
