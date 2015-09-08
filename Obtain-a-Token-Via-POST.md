@@ -18,5 +18,6 @@ Any base64 decoding tool can be used to convert the header and payload (first tw
 ## JWT-Auth API
 The ``jwt-auth`` application provides an API that accepts a JWT via a POST request:
 
+    $ curl -X POST -H "Content-Type: application/json" -d '{"token":"<TOKEN>"}' http://localhost:8000/api-token-verify/
 
-
+On success, this call will return a ``HTTP_200_OK`` status code and echo ``<TOKEN>``.
