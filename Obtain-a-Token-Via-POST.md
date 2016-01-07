@@ -1,5 +1,7 @@
 See the [Django REST Framework JWT project](http://getblimp.github.io/django-rest-framework-jwt/) for more information around token encoding/decoding.
 
+# Generate Symmetric Token
+
 With a Django username and password, we can obtain an encoded token with a POST:
 
     $ curl -X POST -d "username=<username>&password=<password>" http://<your_server_ip>:8000/api-token-auth/
