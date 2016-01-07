@@ -1,6 +1,9 @@
 See the [Django REST Framework JWT project](http://getblimp.github.io/django-rest-framework-jwt/) for more information around token encoding/decoding.
 
-# Generate Symmetric Token
+# Token Generation
+
+## Symmetric Signing Algorithm
+In general, symmetric signing algorithms imply a shared secret between requesting and responding parties.  As such, an element of trust is assumed as any entity that gains access to the secret key can consume the resources of our API.
 
 With a Django username and password, we can obtain an encoded token with a POST:
 
@@ -11,12 +14,8 @@ The token generated will look similar to the following (note the JSON format):
 
 The base64 encoded string features cryptographic signature with the default [HS256](https://en.wikipedia.org/wiki/SHA-2) (HMAC using SHA-256) hash algorithm.  This type of cryptographic signature is based on a computed hash value generated from the Django `settings.SECRET_KEY` value.
 
-## Verify the Symmetric Token
-Any base64 decoding tool can be used to convert the header and payload (first two sections of the 3-part dot "." delimited token) to plain text.  However, the signature (`settings.SECRET_KEY`) is required to verify the integrity of the data (confirm that no one has tampered with the token).
-
-In general, symmetric signing algorithms imply a shared secret between requesting and responding parties.  As such, an element of trust is assumed as any entity that gains access to the secret key can consume the resources of our API.
-
 # Token Verification
+Any base64 decoding tool can be used to convert the header and payload (first two sections of the 3-part dot "." delimited token) to plain text.  However, the signature (`settings.SECRET_KEY`) is required to verify the integrity of the data (confirm that no one has tampered with the token).
 
 ## Online Tool
 [jwt.io](jwt.io) is a handy online JWT decoder tool that can be used to verify the JWT.  Simply cut and paste the generated JWT into the *Encoded* text field.  Under the *Decoded* section, note that the **HEADER** and **PAYLOAD** fields present in plain text.
