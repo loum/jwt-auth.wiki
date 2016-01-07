@@ -1,0 +1,1 @@
+Azure AD is one of many cloud based directory and identity management service available that can provide JWTs to access system resources.
