@@ -14,6 +14,9 @@ The token generated will look similar to the following (note the JSON format):
 
 The base64 encoded string features cryptographic signature with the default [HS256](https://en.wikipedia.org/wiki/SHA-2) (HMAC using SHA-256) hash algorithm.  This type of cryptographic signature is based on a computed hash value generated from the Django `settings.SECRET_KEY` value.
 
+## Asymmetric Signing Algorithm
+Asymmetric algorithms are based on public-key cryptography.  When signing, the key is expected to be either an RSA private key in PEM or SSH format.
+
 # Token Verification
 Any base64 decoding tool can be used to convert the header and payload (first two sections of the 3-part dot "." delimited token) to plain text.  However, the signature (`settings.SECRET_KEY`) is required to verify the integrity of the data (confirm that no one has tampered with the token).
 
