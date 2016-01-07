@@ -4,4 +4,4 @@
 
 [Accessing Protected URLs](https://github.com/loum/jwt-auth/wiki/Accessing-Protected-URLs) demonstrates how to access an authentication-protected URL
 
-[Azure AD Authentication] 
+[Azure AD Authentication](https://github.com/loum/jwt-auth/wiki/Sourcing-JWTs-from-Azure-AD) will grant you a JWT from a typical identity management service
