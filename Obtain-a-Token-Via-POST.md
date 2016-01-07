@@ -11,11 +11,21 @@ The token generated will look similar to the following (note the JSON format):
 
 The base64 encoded string features cryptographic signature with the default [HS256](https://en.wikipedia.org/wiki/SHA-2) (HMAC using SHA-256) hash algorithm.  This type of cryptographic signature is based on a computed hash value generated from the Django `settings.SECRET_KEY` value.
 
-# Verify the Token
-Any base64 decoding tool can be used to convert the header and payload (first two sections of the 3-part dot "." delimited token) to plain text.  However, the signature is required to verify the integrity of the data (confirm that no one has tampered with the token).
+## Verify the Symmetric Token
+Any base64 decoding tool can be used to convert the header and payload (first two sections of the 3-part dot "." delimited token) to plain text.  However, the signature (`settings.SECRET_KEY`) is required to verify the integrity of the data (confirm that no one has tampered with the token).
 
-## Online Tool JWT Verification
-[jwt.io](jwt.io) is a handy online JWT decoder tool that can be used to verify the JWT.  Simply cut and paste the generated JWT into the *Encoded* text field.  Under the *Decoded* section, note that the **HEADER** and **PAYLOAD** fields present in plain text.  To verify the signature, ensure that the Algorithm is set to HS256 and enter the `settings.SECRET_KEY` value into the **VERIFY SIGNATURE** text field.  This should trigger a **Signature Verified** message.
+In general, symmetric signing algorithms imply a shared secret between requesting and responding parties.  As such, an element of trust is assumed as any entity that gains access to the secret key can consume the resources of our API.
+
+# Token Verification
+
+## Online Tool
+[jwt.io](jwt.io) is a handy online JWT decoder tool that can be used to verify the JWT.  Simply cut and paste the generated JWT into the *Encoded* text field.  Under the *Decoded* section, note that the **HEADER** and **PAYLOAD** fields present in plain text.
+
+### Symmetric JWT Verification
+To verify the signature, ensure that the **ALGORITHM** drop-down is set to HS256 and enter the `settings.SECRET_KEY` value into the **VERIFY SIGNATURE** text field.  This should trigger a **Signature Verified** message.
+
+### Asymmetric JWT Verification
+In this case, the [jwt.io](jwt.io) **ALGORITHM** drop-down should be set to RS256.  Note that this alters the **VERIFY SIGNATURE** section to include free text widgets for a public certificate and private key entry.  To verify the signature, enter the Public certificate from the project's ``auth/tests/files/telstra_cdci_rsacert.pem`` file.
 
 ## JWT-Auth API
 The ``jwt-auth`` application provides an API that accepts a JWT via a POST request:
@@ -23,3 +33,5 @@ The ``jwt-auth`` application provides an API that accepts a JWT via a POST reque
     $ curl -X POST -H "Content-Type: application/json" -d '{"token":"<TOKEN>"}' http://localhost:8000/api-token-verify/
 
 On success, this call will return a ``HTTP_200_OK`` status code and echo ``<TOKEN>``.
+
+**Note:** this endpoint supports both Symmetric and Asymmetrically signed tokens.
