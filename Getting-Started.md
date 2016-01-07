@@ -32,7 +32,7 @@ Apply the migrations for first time use and create the Django admin user (make n
 
 This will allow you start the test server:
 
-    $ python manage.py runserver 0.0.0.0000
+    $ python manage.py runserver 0.0.0.0:8000
 
 ... and navigate to the Django Admin page login:
 
