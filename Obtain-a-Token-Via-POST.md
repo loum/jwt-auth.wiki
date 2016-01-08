@@ -5,7 +5,7 @@ See the [Django REST Framework JWT project](http://getblimp.github.io/django-res
 ## Symmetric Signing Algorithm
 In general, symmetric signing algorithms imply a shared secret between requesting and responding parties.  As such, an element of trust is assumed as any entity that gains access to the secret key can consume the resources of our API.
 
-With a Django username and password, we can obtain an encoded token with a POST:
+With a Django username and password (Django Admin), we can obtain an encoded token with a POST:
 
     $ curl -X POST -d "username=<username>&password=<password>" http://<your_server_ip>:8000/api-token-auth/
 
@@ -15,7 +15,17 @@ The token generated will look similar to the following (note the JSON format):
 The base64 encoded string features cryptographic signature with the default [HS256](https://en.wikipedia.org/wiki/SHA-2) (HMAC using SHA-256) hash algorithm.  This type of cryptographic signature is based on a computed hash value generated from the Django `settings.SECRET_KEY` value.
 
 ## Asymmetric Signing Algorithm
-Asymmetric algorithms are based on public-key cryptography.  When signing, the key is expected to be either an RSA private key in PEM or SSH format.
+Asymmetric algorithms are based on public-key cryptography.  When signing, the key is expected to be either an RSA private key in PEM or SSH format.  In this example, the cryptographic signature is based on [RS256 - RSA PKCS#1 signature with SHA-256](https://en.wikipedia.org/wiki/PKCS_1).
+
+A private/public key set has been created under the project's ``auth/tests/files`` directory.  The following demonstrates how to create these files.  Here, we will ignore the complexities of Certificate Authorities and Certificate Signing Requests (CSRs) and simply generate a set of self signed keys using OpenSSL:
+
+   openssl req -x509 -nodes -days 365 -newkey rsa:1024 -sha1 -subj \
+   '/C=AUS/ST=VIC/L=Melbourne/CN=www.abc.com' -keyout \
+   rsakey.pem -out rsacert.pem
+
+The private key has been placed in ``rsakey.pem`` whilst the certificate has been placed in ``rsacert.pem``.
+
+
 
 # Token Verification
 Any base64 decoding tool can be used to convert the header and payload (first two sections of the 3-part dot "." delimited token) to plain text.  However, the signature (`settings.SECRET_KEY`) is required to verify the integrity of the data (confirm that no one has tampered with the token).
