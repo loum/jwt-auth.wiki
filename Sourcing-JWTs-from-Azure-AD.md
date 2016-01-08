@@ -11,8 +11,18 @@ Log into the Azure Management portal with your user account and [register a new 
 
 **Note:** The app secret is only displayed once and does not persist across Azure AD sessions.  Make sure you record it.
 
-Each app that is registered in Azure AD received a Client ID.  The Client ID and app secret will be used to generate the JWT.
+Each app that is registered in Azure AD received a Client ID.  The Client ID and app secret will be used to generate the JWT.  Furthermore, Azure AD provides an [OAuth 2.0 token endpoint](https://msdn.microsoft.com/library/azure/aeab0a46-4da1-4300-be9c-3be418f07a5b.aspx) that generally takes the form ``https://login.microsoftonline.com/<tenant_value>/oauth2/token``.  This is defined for each application in Azure AD and will be required.
 
+With Client ID, app secret and token endpoint, we can configure the ``auth/settings.py`` file under ``AZURE_AD``:
+
+    AZURE_AD = {
+        'CLIENT_ID': '12345678-abcd-1234-1234-abcdefghijkl',
+        'CLIENT_SECRET': '********************************************',
+        'TOKEN_URL': 'https://login.microsoftonline.com/<tenant_id>/oauth2/token',
+        'RESOURCE_URI': 'https://graph.windows.net',
+    }
+
+Note: update the ``RESOURCE_URI`` to suit your Azure AD tenant.  ``https://graph.windows.net`` worked for me after-trial and-error as this feature is not very well documented by Microsoft ...
 
     $ curl -X POST -d "username=<username>&password=<password>" http://<your_server_ip>:8000/api-azure-token-auth/
     {
