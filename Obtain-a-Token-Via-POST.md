@@ -5,7 +5,7 @@ See the [Django REST Framework JWT project](http://getblimp.github.io/django-res
 ## Symmetric Signing Algorithm
 In general, symmetric signing algorithms imply a shared secret between requesting and responding parties.  As such, an element of trust is assumed as any entity that gains access to the secret key can consume the resources of our API.
 
-With a Django username and password (Django Admin), we can obtain an encoded token with a POST:
+With a Django username and password ([Django Admin](https://github.com/loum/jwt-auth/wiki/Getting-Started#preparing-the-jwt-auth-environment)), we can obtain an symmetrically encoded token with a POST:
 
     $ curl -X POST -d "username=<username>&password=<password>" http://<your_server_ip>:8000/api-token-auth/
 
@@ -25,7 +25,12 @@ A private/public key set has been created under the project's ``auth/tests/files
 
 The private key has been placed in ``rsakey.pem`` whilst the certificate has been placed in ``rsacert.pem``.
 
+With a Django username and password ([Django Admin](https://github.com/loum/jwt-auth/wiki/Getting-Started#preparing-the-jwt-auth-environment)), we can obtain an asymmetrically encoded token with a POST:
 
+    $ curl -X POST -d "username=<username>&password=<password>" http://<your_server_ip>:8000/api-asymmetric-token-auth/
+     {"token":"eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3RlciIsImV4cCI6MTQ1MjIxMjA2NCwiZW1haWwiOiJsb3UubWFya292c2tpQGdtYWlsLmNvbSIsInVzZXJfaWQiOjF9.XaeiNmOoL403iTxMG9nh80OXMIZMie980CLo0eyiMhTh_9rXGf9bC3INPG3N7Wid7gcmg2yJL5hBpfJ9ojZ39mtrAVKsXHlt2TCw6V5-1kSU_KhPRyPA12xcUbpCocU3B0QQD6QFC0qfZusf2tB3Ta3PI8CZel5SuZOM_iqiqrc"}
+
+Token output structure is similar to a symmetrically signed token.  However, in this case the token is cryptographically signed with the private key found within ``auth/tests/files/rsakey.pem``.
 
 # Token Verification
 Any base64 decoding tool can be used to convert the header and payload (first two sections of the 3-part dot "." delimited token) to plain text.  However, the signature (`settings.SECRET_KEY`) is required to verify the integrity of the data (confirm that no one has tampered with the token).
@@ -37,7 +42,7 @@ Any base64 decoding tool can be used to convert the header and payload (first tw
 To verify the signature, ensure that the **ALGORITHM** drop-down is set to HS256 and enter the `settings.SECRET_KEY` value into the **VERIFY SIGNATURE** text field.  This should trigger a **Signature Verified** message.
 
 ### Asymmetric JWT Verification
-In this case, the [jwt.io](jwt.io) **ALGORITHM** drop-down should be set to RS256.  Note that this alters the **VERIFY SIGNATURE** section to include free text widgets for a public certificate and private key entry.  To verify the signature, enter the Public certificate from the project's ``auth/tests/files/telstra_cdci_rsacert.pem`` file.
+In this case, the [jwt.io](jwt.io) **ALGORITHM** drop-down should be set to RS256.  Note that this alters the **VERIFY SIGNATURE** section to include free text widgets for a public certificate and private key entry.  To verify the signature, enter the Public certificate from the project's ``auth/tests/files/rsacert.pem`` file.
 
 ## JWT-Auth API
 The ``jwt-auth`` application provides an API that accepts a JWT via a POST request:
