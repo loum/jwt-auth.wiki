@@ -24,6 +24,7 @@ With Client ID, app secret and token endpoint, we can configure the ``auth/setti
 
 **Note:** update the ``RESOURCE_URI`` to suit your Azure AD tenant.  ``https://graph.windows.net`` worked for me after much trial-and-error as this feature is not very well documented by Microsoft ...
 
+# Azure AD Token Generation
 Restart your Django server and make the following request.
 
     $ curl -X POST -d "username=<username>&password=<password>" http://<your_server_ip>:8000/api-azure-token-auth/
