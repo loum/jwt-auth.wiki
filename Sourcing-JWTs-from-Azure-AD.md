@@ -70,5 +70,11 @@ Base64 decoding the JWT presents the payload component.  The ``access_token`` fr
 
 The ``aud`` and ``appid`` keys impact the standard verification flow as discussed below:
 
-- ``aud``
-- ``appid`` 
+- Audience Claim (``aud``): the intended recipient of the token.  This is an optional claim that, if present, must be used by the application that receives the token to verify that the audience value is correct and reject any tokens intended for a different audience.  As such, our server must be aware of the audience value.  In the example payload above, this value is ``00000002-0000-0000-c000-000000000000``.  Add this to the ``auth.settings`` ``JWT_AUTH`` global:
+
+    JWT_AUTH = {
+        ....
+        'JWT_AUDIENCE': '00000002-0000-0000-c000-000000000000',
+    }
+
+- Application ID (``appid``): identifies the application that is using the token to access a resource.  Before the JWT will be accepted, the ``appid`` must be added as a user via ``http://<your_server_ip>:8000/admin/auth/user/add/``
