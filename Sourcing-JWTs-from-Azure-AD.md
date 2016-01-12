@@ -40,3 +40,35 @@ Restart your Django server and make the following request.
     }
 
 Note that the return payload is different in this case as it is a simple pass-through from of the Azure AD response.  Our token under the ``access_token`` key.
+
+# Azure AD Token Verification
+We'll use the same verification endpoint:
+
+    $ curl -X POST -d "username=<username>&password=<password>" http://<your_server_ip>:8000/api-token-auth/
+
+However, due to the nature of the Azure JWT payload we will need to provide additional configuration.
+
+**Note:** Although the verification endpoint is the same for symmetric/asymmetrically signed JWTs and Azure AD style JWTs only one JWT scenario can be verified at any one time.
+
+## The Azure AD Token
+Base64 decoding the JWT presents the payload component.  The ``access_token`` from the above JWT has been decoded here:
+
+    {
+      "aud": "00000002-0000-0000-c000-000000000000",
+      "iss": "https://sts.windows.net/5ffb324f-aacb-4843-95b7-65fbc89e6475/",
+      "iat": 1452224597,
+      "nbf": 1452224597,
+      "exp": 1452228497,
+      "appid": "8e7ea470-cb0c-4c65-ab3d-f91cf01a86d3",
+      "appidacr": "1",
+      "idp": "https://sts.windows.net/5ffb324f-aacb-4843-95b7-65fbc89e6475/",
+      "oid": "e10d7544-46d3-48f7-81fb-67402cea69e1",
+      "sub": "e10d7544-46d3-48f7-81fb-67402cea69e1",
+      "tid": "5ffb324f-aacb-4843-95b7-65fbc89e6475",
+      "ver": "1.0"
+}
+
+The ``aud`` and ``appid`` keys impact the standard verification flow as discussed below:
+
+- ``aud``
+- ``appid`` 
