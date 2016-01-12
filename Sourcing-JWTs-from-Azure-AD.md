@@ -66,15 +66,27 @@ Base64 decoding the JWT presents the payload component.  The ``access_token`` fr
       "sub": "e10d7544-46d3-48f7-81fb-67402cea69e1",
       "tid": "5ffb324f-aacb-4843-95b7-65fbc89e6475",
       "ver": "1.0"
-}
+    }
 
 The ``aud`` and ``appid`` keys impact the standard verification flow as discussed below:
 
 - Audience Claim (``aud``): the intended recipient of the token.  This is an optional claim that, if present, must be used by the application that receives the token to verify that the audience value is correct and reject any tokens intended for a different audience.  As such, our server must be aware of the audience value.  In the example payload above, this value is ``00000002-0000-0000-c000-000000000000``.  Add this to the ``auth.settings`` ``JWT_AUTH`` global:
 
-    JWT_AUTH = {
-        ....
-        'JWT_AUDIENCE': '00000002-0000-0000-c000-000000000000',
-    }
+
+        JWT_AUTH = {
+            ....
+            'JWT_AUDIENCE': '00000002-0000-0000-c000-000000000000',
+        }
 
 - Application ID (``appid``): identifies the application that is using the token to access a resource.  Before the JWT will be accepted, the ``appid`` must be added as a user via ``http://<your_server_ip>:8000/admin/auth/user/add/``
+
+## Azure AD Federation Metadata
+More information around the Federation Metadata can be found [here](https://msdn.microsoft.com/library/azure/ee6193d7-1194-482a-a97c-51df5e31f458.aspx).  The important component for us is the Token Signing Certificates.  Consistent with asymmetrical JWT signing, the Azure AD certificates (there are generally many) must be added to our certificate store.  Here, we simply need to configure the Federation Metadata Document URL.  This needs to be placed under the ``auth.settings`` ``AZURE_AD`` global:
+
+        AZURE_AD = {
+            ....
+            'FEDERATION_METADATA':
+                'https://login.microsoftonline.com/5ffb324f-aacb-4843-95b7-65fbc89e6475/federationmetadata/2007-06/federationmetadata.xml'
+        }
+
+The Django web server will extract the certs automatically.  Restart the Django web server to ensure the settings take effect.
