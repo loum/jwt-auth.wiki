@@ -1,6 +1,6 @@
 JWTs are an Internet Engineering Task Force (IETF) standard. A detailed description can be found in the [Internet-draft](https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-32).  However, the basics will be discussed here including how to generate a token using the Python standard library.
 
-**Note:** In general, it is better to use third-party libraries to abstract the creation of JWTs such as PyJWT and Django REST framework
+**Note:** In general, it is better to use third-party libraries to abstract the creation of JWTs such as PyJWT and Django REST frameworkhe
 
 A typical JWT is shown here:
 
@@ -24,7 +24,7 @@ Here, the ``typ`` key indicates that this object is a JWT and the ``alg`` key in
 
 **Note:** ``HS256`` represents the Hash-based Message Authentication Codes (HMACs) using SHA-256. This is the current encryption mechanism used by CDCi
 
-The header token can be generated with the following Python code:
+The header can be generated with the following Python code:
 
     >>> import json
     >>> import hmac
