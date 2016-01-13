@@ -44,7 +44,7 @@ Note that the return payload is different in this case as it is a simple pass-th
 # Azure AD Token Verification
 We'll use the same verification endpoint:
 
-    $ curl -X POST -d "username=<username>&password=<password>" http://<your_server_ip>:8000/api-token-auth/
+    $ curl -X POST -H "Content-Type: application/json" -d '{"token":"<TOKEN>"}' http://<your-server-ip>:8000/api-token-verify/
 
 However, due to the nature of the Azure JWT payload we will need to provide additional configuration.
 
