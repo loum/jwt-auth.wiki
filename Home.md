@@ -1,6 +1,6 @@
 1. [Getting Started](https://github.com/loum/jwt-auth/wiki/Getting-Started) will show you how to prepare the `jwt-auth` environment.
 
-1. [JWT Primer](https://github.com/loum/jwt-auth/wiki/JWT-Basics) covers the basics of JWTs.
+1. [JWT Primer](https://github.com/loum/jwt-auth/wiki/JWT-Primer) covers the basics of JWTs.
 
 1. [Obtain a Token Via POST](https://github.com/loum/jwt-auth/wiki/Obtain-a-Token-Via-POST) will generate a symmetrically signed (shared password) JWT that can be used to access a protected URL
 
