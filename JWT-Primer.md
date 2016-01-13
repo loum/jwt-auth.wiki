@@ -1,4 +1,4 @@
-JWTs are a Internet Engineering Task Force (IETF) standard. A detailed description can be found in the [Internet-draft](https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-32).  However, the basics will be discussed here including how to generate a token using the Python standard library.
+JWTs are an Internet Engineering Task Force (IETF) standard. A detailed description can be found in the [Internet-draft](https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-32).  However, the basics will be discussed here including how to generate a token using the Python standard library.
 
 **Note:** In general, it is better to use third-party libraries to abstract the creation of JWTs such as PyJWT and Django REST framework
 
