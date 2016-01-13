@@ -13,6 +13,7 @@ On face value, a JWT is just a base-64 encoded string made up of three parts:
 - **header** - which defines algorithm we will be using to sign the token
 - **payload** - data to encode as a token
 - **signature**
+
 Each part is separated by periods ``.`` and the trailing equal signs ``=`` are omitted.
 
 # Header
