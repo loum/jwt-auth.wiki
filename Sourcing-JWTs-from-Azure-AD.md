@@ -11,7 +11,7 @@ Log into the Azure Management portal with your user account and [register a new 
 
 **Note:** The app secret is only displayed once and does not persist across Azure AD sessions.  Make sure you record it.
 
-Each app that is registered in Azure AD receives a Client ID and secret.  The Client ID and secret will be used to generate the JWT via an Azure AD defined [OAuth 2.0 token endpoint](https://msdn.microsoft.com/library/azure/aeab0a46-4da1-4300-be9c-3be418f07a5b.aspx) that generally takes the form ``https://login.microsoftonline.com/<tenant_value>/oauth2/token``.
+Each app registered in Azure AD receives a Client ID and secret.  The Client ID and secret will be used to generate the JWT via an Azure AD defined [OAuth 2.0 token endpoint](https://msdn.microsoft.com/library/azure/aeab0a46-4da1-4300-be9c-3be418f07a5b.aspx) that generally takes the form ``https://login.microsoftonline.com/<tenant_value>/oauth2/token``.
 
 With Client ID, app secret and token endpoint, we can configure the ``auth/settings.py`` file under ``AZURE_AD``:
 
