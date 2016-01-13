@@ -2,7 +2,7 @@ JWTs are an Internet Engineering Task Force (IETF) standard. A detailed descript
 
 **Note:** In general, it is better to use third-party libraries to abstract the creation of JWTs such as PyJWT and Django REST framework
 
-A typcal JWT is shown here:
+A typical JWT is shown here:
 
     eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpX
     VCJ9.eyJ1c2VyX2lkIjogMX0.g4AmZqzBhVs
