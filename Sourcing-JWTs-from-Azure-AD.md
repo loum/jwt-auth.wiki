@@ -78,6 +78,8 @@ The ``aud`` and ``appid`` keys impact the standard verification flow as discusse
             'JWT_AUDIENCE': '00000002-0000-0000-c000-000000000000',
         }
 
+**Note:** the audience value maps to the Azure AD application **APP ID URI**
+
 - Application ID (``appid``): identifies the application that is using the token to access a resource.  Before the JWT will be accepted, the ``appid`` must be added as a user via ``http://<your_server_ip>:8000/admin/auth/user/add/``
 
 ## Azure AD Federation Metadata
